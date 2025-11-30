@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuis PPKn Per Halaman</title>
+<style>
+body { font-family: Arial; background:#f2f2f2; padding:20px; }
+.box { background:white; padding:20px; max-width:600px; margin:auto; border-radius:10px; }
+button { padding:10px 20px; border:none; border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Kuis PPKn</h2>
+<div id="quiz"></div>
+<button id="nextBtn" onclick="next()">Next</button>
+<h3 id="result"></h3>
+</div>
+
+<script>
+const quiz=[
+{q:"Apa arti penting Bhinneka Tunggal Ika?",a:["Menjatuhkan","Persatuan","Menambah budaya","Mengurangi konflik"],c:1},
+{q:"Pengamalan Pancasila?",a:["Hindari kerja sama","Hormati perbedaan","Pisahkan kelompok","Abaikan perbedaan"],c:1},
+{q:"Hadapi globalisasi?",a:["Tutup diri","Hindari teknologi","Perkuat karakter","Kurangi pendidikan"],c:2}
+];
+
+let i=0; let score=0;
+
+function load(){
+ let item=quiz[i];
+ let html=`<p><b>${i+1}. ${item.q}</b></p>`;
+ item.a.forEach((o,j)=>{ html+=`<label><input type='radio' name='ans' value='${j}'> ${o}</label><br>`; });
+ document.getElementById("quiz").innerHTML=html;
+}
+
+function next(){
+ let ans=document.querySelector("input[name='ans']:checked");
+ if(!ans) return alert("Pilih jawaban!");
+ if(parseInt(ans.value)==quiz[i].c) score++;
+ i++;
+ if(i<quiz.length){ load(); }
+ else{
+ document.getElementById("quiz").innerHTML="";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("result").innerHTML="Nilai: "+score+"/"+quiz.length;
+ }
+}
+
+load();
+</script>
+</body>
+</html>
